@@ -50,20 +50,20 @@ const skills = [
 
 const experience = [
   {
-    role: "Application Developer III",
+    role: "Senior Application Developer",
     company: "Marco Technologies",
     period: "Dec 2024 - Present",
     location: "Minnetonka, MN (Remote)",
     description:
-      "Full-stack application development with React.js and .NET Core, building internal tools and integrations for a national technology solutions provider.",
+      "Full-stack .NET and React on a new SaaS platform, including its AI assistant, plus the AI dev tooling my team uses daily. Mentor and project lead.",
   },
   {
-    role: "Software Development Consultant",
+    role: "Software Engineer",
     company: "Intertech",
     period: "May 2019 - Dec 2024",
     location: "Eagan, MN",
     description:
-      "Full-stack consulting across JavaScript, React, .NET, Azure, and cloud migration projects for enterprise clients. Recognized as a standout internal staff consultant.",
+      "Full-stack consulting for enterprise clients across React, .NET, and Azure.",
   },
   {
     role: "Software Engineer Intern",
@@ -71,7 +71,7 @@ const experience = [
     period: "May 2017 - Oct 2017",
     location: "Neenah, WI",
     description:
-      "Software engineering internship gaining hands-on experience in professional development workflows.",
+      "Software engineering internship.",
   },
 ];
 
