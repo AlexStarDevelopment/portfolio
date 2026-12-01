@@ -1,94 +1,8 @@
 import Image from "next/image";
+import Link from "next/link";
 import FadeIn from "./FadeIn";
 import TiltCard from "./TiltCard";
-
-const projects = [
-  {
-    title: "Experimental Aircraft Safety Explorer",
-    description:
-      "Interactive analysis tool exploring 8,817 NTSB accident records for experimental amateur-built aircraft (1982-2026). Features fleet overview dashboards, aircraft type comparisons, engine analysis, risk estimation calculator, and accident browser with map integration.",
-    image: "/projects/aviation-safety.png",
-    url: "https://experimentalaircraftsafety.com",
-    tags: [
-      "React",
-      "TypeScript",
-      "Vite",
-      "Recharts",
-      "Leaflet",
-      "Vercel",
-    ],
-    highlights: [
-      "8,817 accidents analyzed with initiator-based classification",
-      "8 interactive pages including risk calculator and comparison tool",
-      "Custom domain with structured data and SEO optimization",
-    ],
-  },
-  {
-    title: "Saint Paul Crime Map",
-    description:
-      "Interactive crime incident map for Saint Paul, MN with filtering by type, neighborhood, and date range. Features automated monthly data ingestion, marker clustering, personal crime dashboards, safety scores, and PDF address safety reports.",
-    image: "/projects/crime-map.png",
-    url: "https://saintpaulcrimemap.vercel.app",
-    tags: [
-      "Next.js",
-      "TypeScript",
-      "MongoDB",
-      "Leaflet",
-      "Material UI",
-      "Tailwind",
-      "NextAuth",
-      "Stripe",
-    ],
-    highlights: [
-      "#1 Google ranking for Saint Paul crime data",
-      "Automated monthly data pipeline with address geocoding",
-      "User accounts with premium tiers and PDF reports",
-    ],
-  },
-  {
-    title: "Lights Out STP",
-    description:
-      "Civic tech platform for tracking streetlight outages across Saint Paul using crowdsourced reports. Features city-wide streetlight data mapped with status indicators, theft report correlation, community verification system, and a contributor leaderboard.",
-    image: "/projects/lights-out.png",
-    url: "https://lights-out-stp.vercel.app",
-    tags: [
-      "React",
-      "TypeScript",
-      "Vite",
-      "Supabase",
-      "Leaflet",
-      "GeoJSON",
-      "Playwright",
-    ],
-    highlights: [
-      "40,000+ streetlights mapped with real-time status",
-      "Community-driven outage reporting and verification",
-      "Theft report correlation with copper wire crime data",
-    ],
-  },
-  {
-    title: "Block Flight",
-    description:
-      "Browser-based voxel bush-flying simulator built from scratch with custom aerodynamics. Procedural simplex-noise terrain streams around the player with biome-based block coloring, while a flyable Super Cub models stall, ground effect, weathercock yaw stability, and dihedral roll for realistic-ish flight.",
-    image: "/projects/block-flight.png",
-    imageWidth: 1910,
-    imageHeight: 894,
-    url: "https://block-flight.vercel.app",
-    tags: [
-      "TypeScript",
-      "Vite",
-      "Three.js",
-      "WebGL",
-      "simplex-noise",
-      "Vercel",
-    ],
-    highlights: [
-      "Custom force integrator with stall, ground effect, and stability derivatives",
-      "Procedural voxel chunks streamed around the plane with biome coloring",
-      "Chase + cockpit cameras with full keyboard flight controls",
-    ],
-  },
-];
+import { projects } from "../data/projects";
 
 export default function Projects() {
   return (
@@ -113,10 +27,8 @@ export default function Projects() {
               >
                 {/* Image with 3D tilt */}
                 <TiltCard className="flex-1">
-                  <a
-                    href={project.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <Link
+                    href={`/projects/${project.slug}`}
                     className="group relative block overflow-hidden rounded-xl border border-border bg-surface"
                   >
                     <Image
@@ -127,7 +39,7 @@ export default function Projects() {
                       className="w-full h-auto"
                     />
                     <div className="absolute inset-0 bg-accent/0 group-hover:bg-accent/5 transition-colors duration-300" />
-                  </a>
+                  </Link>
                 </TiltCard>
 
                 {/* Content */}
@@ -164,14 +76,13 @@ export default function Projects() {
                     ))}
                   </div>
 
-                  <a
-                    href={project.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-sm font-medium text-accent hover:text-accent-light transition-colors"
-                  >
-                    View Live Site
-                    <svg
+                  <div className="flex flex-wrap items-center gap-6">
+                    <Link
+                      href={`/projects/${project.slug}`}
+                      className="inline-flex items-center gap-2 text-sm font-medium text-accent hover:text-accent-light transition-colors"
+                    >
+                      Read Case Study
+                      <svg
                       className="h-4 w-4"
                       fill="none"
                       viewBox="0 0 24 24"
@@ -184,7 +95,16 @@ export default function Projects() {
                         d="M17 8l4 4m0 0l-4 4m4-4H3"
                       />
                     </svg>
-                  </a>
+                    </Link>
+                    <a
+                      href={project.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm font-medium text-muted hover:text-foreground transition-colors"
+                    >
+                      View Live Site
+                    </a>
+                  </div>
                 </div>
               </div>
             </FadeIn>
